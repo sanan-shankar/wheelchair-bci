@@ -8,11 +8,36 @@ Source: https://physionet.org/content/eegmmidb/1.0.0/
 - annotations are `T0`, `T1`, `T2`
 - ~1.4 GB in total
 
-Things that already tripped me up:
+## Run layout
 
-- The channel names are not standard. They are `Fc5.`, `C3..`, `Cpz.` - trailing
-  dots, inconsistent capitalisation. MNE will not match those to `standard_1005`,
-  so no montage, no topomaps, and no obvious error either. It just silently does
-  nothing useful.
-- A couple of subjects are recorded at a different sampling rate. Need to check
-  and resample rather than assume 160 Hz everywhere.
+This is the bit that is easy to get wrong.
+
+| Runs | What happens | T0 | T1 | T2 |
+|---|---|---|---|---|
+| R01, R02 | baseline, eyes open / eyes closed | rest | - | - |
+| R03, R07, R11 | **executed** left or right fist | rest | left fist | right fist |
+| R04, R08, R12 | **imagined** left or right fist | rest | left fist | right fist |
+| R05, R09, R13 | **executed** both fists or both feet | rest | both fists | both feet |
+| R06, R10, R14 | **imagined** both fists or both feet | rest | both fists | both feet |
+
+Two things follow from this table:
+
+1. `T1` does **not** mean the same thing in every run. In R03 it is a left fist;
+   in R05 it is both fists. Anything that treats the raw annotation code as the
+   class label is training on scrambled labels.
+2. Odd task runs are physically executed, even task runs are imagined. Imagined
+   trials are the ones that matter for a real BCI and they are much weaker, so
+   the two have to be scored separately or the executed trials will flatter the
+   numbers.
+
+## Channel names
+
+They are not standard: `Fc5.`, `C3..`, `Cpz.` - trailing dots, inconsistent
+capitalisation. MNE will not match those to `standard_1005`, so no montage, no
+topomaps, and no obvious error either. Strip dots, uppercase, then check nothing
+collapsed onto anything else.
+
+## Sampling rate
+
+A couple of subjects are recorded at a different sampling rate. Check and
+resample rather than assuming 160 Hz everywhere.
