@@ -41,3 +41,9 @@ collapsed onto anything else.
 
 A couple of subjects are recorded at a different sampling rate. Check and
 resample rather than assuming 160 Hz everywhere.
+
+## Montage
+
+![64 channel layout](64_channel_sharbrough.png)
+
+Sharbrough 64-channel layout, from the PhysioNet page.
