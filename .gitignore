@@ -5,3 +5,4 @@ __pycache__/
 # the eeg data itself is 1.4GB, not going in here
 /data/
 /files/
+.DS_Store
