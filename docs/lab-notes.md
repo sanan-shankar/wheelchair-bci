@@ -11,3 +11,21 @@ accuracy 49.8%.
 
 Not obviously broken - three classes, 50% could mean something. Need the
 per-class breakdown before I read anything into it.
+
+## 2026-02-19
+
+Added per-class accuracy. It is not learning anything:
+
+```
+Got 4517 / 9014 correct of val set (50.11)
+Class 0 Accuracy: 98.24%
+Class 1 Accuracy: 1.43%
+Class 2 Accuracy: 0.97%
+```
+
+Class 0 is REST. It predicts REST for essentially every epoch and gets 50% for
+free because half the dataset is REST. The "50% accuracy" is the class prior,
+not a result.
+
+Tried per-trial z-scoring and an EMA normaliser over time. Neither moved it.
+Left both in as commented-out blocks.
