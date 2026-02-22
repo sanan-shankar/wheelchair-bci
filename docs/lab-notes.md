@@ -39,3 +39,14 @@ worth it for mu/beta rhythms.
 Still 98% REST.
 
 Starting to think the problem is not the model.
+
+## 2026-02-22
+
+Found it, or at least found *a* big one. `y = epochs.events[:, -1] - 1` uses the
+raw annotation code, so T1 is class 1 everywhere. But T1 means "left fist" in
+R03 and "both fists" in R05. Class 1 in my training set is two different
+movements mixed together, and so is class 2.
+
+So the labels have been wrong the entire time.
+
+Writing up a proper post-mortem before touching any more code.
