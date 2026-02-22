@@ -39,7 +39,7 @@ collapsed onto anything else.
 
 ## Sampling rate
 
-A couple of subjects are recorded at a different sampling rate. Check and
+S088, S089, S092 and S100 are recorded at 128 Hz, not 160 Hz. Check and
 resample rather than assuming 160 Hz everywhere.
 
 ## Montage
