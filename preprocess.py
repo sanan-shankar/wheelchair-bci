@@ -12,7 +12,7 @@ import numpy as np
 # events, event_id = mne.events_from_annotations(raw)
 
 # sfreq = raw.info['sfreq']
-# onsets = events[:, 0] / sfreq  # convert samples -> seconds
+# onsets = events[:, 0] / sfreq  # convert samples → seconds
 
 # # compute time between consecutive events
 # intervals = np.diff(onsets)
@@ -46,26 +46,26 @@ def preprocess_one_edf(edf_path, out_fif_path, l_freq=8.0, h_freq=40.0,tmin=0.0,
 
     raw.pick_types(eeg=True)
     motor_chs = ["Fc3.","Fc1.","Fc2.","Fc4.","C3..","C1..","Cz..","C2..","C4..","Cp3.","Cp1.","Cpz.","Cp2.","Cp4."]
-    raw.pick_channels(motor_chs, ordered=True)
+    raw.pick_channels(motor_chs, ordered=True) 
     raw.filter(l_freq, h_freq)
     raw.set_eeg_reference("average", projection=False, verbose="error")
 
     print(f"channel names: {raw.ch_names}")
 
     # ICA
-    if run_ica:
-        ica = mne.preprocessing.ICA(n_components=0.99,method="fastica",random_state=random_state, max_iter="auto",)
-        ica.fit(raw, verbose="error")
-        frontal = [ch for ch in ["Fp1", "Fp2", "AFp1", "AFp2"] if ch in raw.ch_names]
-        if len(frontal) >= 1:
-            eog_proxy = raw.copy().pick_channels(frontal).get_data().mean(axis=0)
-            sources = ica.get_sources(raw).get_data()
-            corr = np.array([np.corrcoef(sources[i], eog_proxy)[0, 1] for i in range(sources.shape[0])])
-            bad_ics = np.where(np.abs(corr) > 0.3)[0].tolist()
-            ica.exclude = bad_ics
-            raw = ica.apply(raw, verbose="error")
-        else:
-            pass
+    # if run_ica:
+    #     ica = mne.preprocessing.ICA(n_components=0.99,method="fastica",random_state=random_state, max_iter="auto",)
+    #     ica.fit(raw, verbose="error")
+    #     frontal = [ch for ch in ["Fp1", "Fp2", "AFp1", "AFp2"] if ch in raw.ch_names]
+    #     if len(frontal) >= 1:
+    #         eog_proxy = raw.copy().pick_channels(frontal).get_data().mean(axis=0)
+    #         sources = ica.get_sources(raw).get_data()
+    #         corr = np.array([np.corrcoef(sources[i], eog_proxy)[0, 1] for i in range(sources.shape[0])])
+    #         bad_ics = np.where(np.abs(corr) > 0.3)[0].tolist() 
+    #         ica.exclude = bad_ics
+    #         raw = ica.apply(raw, verbose="error")
+    #     else:
+    #         pass
 
     # Events / epochs
     events, event_id = mne.events_from_annotations(raw)
@@ -78,8 +78,8 @@ def preprocess_one_edf(edf_path, out_fif_path, l_freq=8.0, h_freq=40.0,tmin=0.0,
     elif run in bothRun:
         semantic = {"T0": "rest","T1": "both_fists","T2": "both_feet"}
     else:
-        raise ValueError(f"{edf_path}: run R{run:02d} not in task runs (3-14).")
-
+        raise ValueError(f"{edf_path}: run R{run:02d} not in task runs (3–14).")
+    
     sem_event_id = {semantic[k]: event_id[k] for k in ["T0", "T1", "T2"]}
 
     epochs = mne.Epochs(
@@ -96,13 +96,13 @@ def preprocess_one_edf(edf_path, out_fif_path, l_freq=8.0, h_freq=40.0,tmin=0.0,
 
 # Single run test
 edf_path = r"C:\Users\Asus\OneDrive - Imperial College London\I-Explore\files\S001\S001R04.edf"
-out_fif  = r"C:\Users\Asus\OneDrive - Imperial College London\I-Explore\ml1\processed\S001R04-epo.fif"
+out_fif  = r"C:\Users\Asus\OneDrive - Imperial College London\I-Explore\ml1\demysml-ml1\processed\S001R04-epo.fif"
 epochs = preprocess_one_edf(edf_path, out_fif, run_ica=True)
 print(epochs)
 print("Epoch event_id:", epochs.event_id)
 
 # root_dir = pathlib.Path(r"C:\Users\Asus\OneDrive - Imperial College London\I-Explore\files")
-# processed_root = pathlib.Path(r"C:\Users\Asus\OneDrive - Imperial College London\I-Explore\ml1\processed_all")
+# processed_root = pathlib.Path(r"C:\Users\Asus\OneDrive - Imperial College London\I-Explore\ml1\demysml-ml1\processed_all")
 # processed_root.mkdir(parents=True, exist_ok=True)
 
 # by_subject = {}

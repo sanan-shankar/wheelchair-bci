@@ -29,3 +29,13 @@ not a result.
 
 Tried per-trial z-scoring and an EMA normaliser over time. Neither moved it.
 Left both in as commented-out blocks.
+
+## 2026-02-20
+
+Ripped ICA out. `import picard` was failing so the branch never ran, and when I
+forced fastica instead it added minutes per recording and changed nothing. Not
+worth it for mu/beta rhythms.
+
+Still 98% REST.
+
+Starting to think the problem is not the model.
