@@ -59,3 +59,11 @@ Rebuild properly:
 - subject-level splits, saved to disk, with an explicit overlap assertion
 - REST handled by design (decide REST vs ACTIVE first, then which movement)
 - score executed and imagined separately, and report balanced accuracy
+
+---
+
+## Verified against the files
+
+Ran the standalone loader over S001-S010 and counted labels per run type.
+Confirms the table in the dataset notes: T1/T2 flip meaning between the
+LR runs and the FF runs, and roughly half of every task run is T0.
