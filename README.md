@@ -1,21 +1,47 @@
 # wheelchair-bci
 
-Third year I-Explore / ML project.
+EEG motor imagery decoding for a brain-controlled wheelchair.
+PhysioNet EEGMMIDB, 109 subjects, **subject-independent** evaluation.
 
-Idea: read motor imagery off the scalp with EEG and use it to drive a powered
-wheelchair. Someone imagines squeezing their left fist and the chair turns left.
+Five classes: `REST`, `LEFT`, `RIGHT`, `FISTS`, `FEET`.
 
-Dataset: PhysioNet EEG Motor Movement/Imagery Database (eegmmidb), 109 subjects,
-14 recordings each, 64 channels at 160 Hz.
+## Where things are
 
-Five classes: rest, left fist, right fist, both fists, both feet.
+```
+prototype/   first attempt. kept because the way it failed is the whole story
+riemann/     covariance -> tangent space -> logistic regression
+bci/         CSP / FBCSP + LDA, the classical baseline
+cnn/         PyTorch, EEGNet and friends
+docs/        pitch, dataset notes, post-mortem, plan, lab notes
+```
 
-- [pitch](docs/pitch.md) - why, and who it is for
-- [dataset notes](docs/dataset-notes.md) - what is actually in the EDF files
-- `site/` - project pitch page
+Read [docs/postmortem.md](docs/postmortem.md) first if you want to know why there
+are three pipelines instead of one, and [docs/plan.md](docs/plan.md) for the
+architecture they all share.
 
-TODO
-- [x] download the data
-- [x] work out what is actually in the EDF files
-- [ ] get any classifier working at all
-- [ ] make it work on people it has never seen before
+## The shared architecture
+
+Every pipeline decodes in two stages, because a flat 5-class classifier on this
+data collapses to predicting REST:
+
+```
+Stage A: REST vs ACTIVE   ->  REST   -> done
+                          ->  ACTIVE -> Stage B: LEFT / RIGHT / FISTS / FEET
+```
+
+## Rules that apply everywhere
+
+- splits are by **subject**, never by trial, and the overlap check is an assertion
+- balanced accuracy and macro-F1, never bare accuracy
+- executed and imagined runs are always scored separately
+- label mapping is run-type aware and unit tested in every pipeline
+
+## Running things
+
+```bash
+python -m pip install -r requirements.txt
+
+cd riemann && python -m scripts.train_riemann --config configs/riemann.yaml
+cd bci     && python -m scripts.train_classical --config configs/classical.yaml
+cd cnn     && python -m scripts.train_cnn --config configs/eegnet.yaml
+```
