@@ -1,0 +1,1 @@
+"""EEGMMIDB Riemannian decoding package."""
