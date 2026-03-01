@@ -1,8 +1,9 @@
-"""Covariance features for the Riemannian pipeline."""
+"""Covariance features and tangent-space projection for the Riemannian pipeline."""
 
 from __future__ import annotations
 
-from typing import Sequence
+from dataclasses import dataclass, field
+from typing import List, Sequence, Tuple
 
 import numpy as np
 from scipy.signal import butter, sosfiltfilt
@@ -30,9 +31,6 @@ def bandpass_epochs(X: np.ndarray, sfreq: float, band: Sequence[float], order: i
 
 
 def ensure_spd_cov(cov: np.ndarray, eps: float = 1e-6, tol: float = 1e-10) -> tuple[np.ndarray, bool]:
-    """Covariance estimates on short EEG windows are not always strictly positive
-    definite. Symmetrise, then floor the eigenvalues with eps*I if needed --
-    otherwise the tangent-space log map blows up."""
     cov = 0.5 * (cov + cov.T)
     eigvals = np.linalg.eigvalsh(cov)
     min_eig = float(eigvals.min())
@@ -61,3 +59,15 @@ def compute_covariances(X: np.ndarray, estimator: str = "oas", spd_epsilon: floa
     covs = 0.5 * (covs + np.swapaxes(covs, -1, -2))
     covs, n_fixed = ensure_spd_covs(covs, eps=spd_epsilon, tol=spd_tol)
     return covs.astype(np.float32, copy=False), {"n_spd_fixed": int(n_fixed), "estimator": estimator}
+
+
+def tangent_space_fit_transform(covs: np.ndarray):
+    """Project SPD covariances into the tangent space at their Riemannian mean.
+
+    This is what turns a manifold-valued feature into something an ordinary
+    linear classifier can consume.
+    """
+    _, TangentSpace = _require_pyriemann()
+    ts = TangentSpace(metric="riemann")
+    feats = ts.fit_transform(covs)
+    return ts, feats.astype(np.float32, copy=False)
