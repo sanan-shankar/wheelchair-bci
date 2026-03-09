@@ -25,11 +25,25 @@ data:
     tmin: 0.5
     tmax: 4.0
     baseline_stride_samples: null
+  cache:
+    enabled: true
+    epochs: true
+    covs: true
+    features: false
 
 features:
   cov_estimator: oas
   spd_epsilon: 1.0e-6
   spd_tol: 1.0e-10
+  filter_bank:
+    enabled: true
+    bands:
+      - [8.0, 12.0]
+      - [12.0, 16.0]
+      - [16.0, 20.0]
+      - [20.0, 30.0]
+    order: 4
+    fusion: ts_concat
 
 model:
   stage_a:
@@ -42,6 +56,13 @@ model:
     solver: lbfgs
     multi_class: auto
     class_weight: balanced
+  mdm:
+    metric: riemann
+  calibration:
+    enabled: false
+    mode: rest_zscore_only
 
 evaluation:
+  save_plots: true
+  plot_channels: [C3, C4, CZ]
   subsets: [combined, executed_only, imagery_only]

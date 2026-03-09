@@ -1,4 +1,4 @@
-"""Covariance features and tangent-space projection for the Riemannian pipeline."""
+"""Riemannian feature extraction and covariance helpers."""
 
 from __future__ import annotations
 
@@ -61,13 +61,68 @@ def compute_covariances(X: np.ndarray, estimator: str = "oas", spd_epsilon: floa
     return covs.astype(np.float32, copy=False), {"n_spd_fixed": int(n_fixed), "estimator": estimator}
 
 
-def tangent_space_fit_transform(covs: np.ndarray):
-    """Project SPD covariances into the tangent space at their Riemannian mean.
+@dataclass
+class TangentSpaceBandModel:
+    """Per-band covariance + tangent-space models."""
 
-    This is what turns a manifold-valued feature into something an ordinary
-    linear classifier can consume.
-    """
-    _, TangentSpace = _require_pyriemann()
-    ts = TangentSpace(metric="riemann")
-    feats = ts.fit_transform(covs)
-    return ts, feats.astype(np.float32, copy=False)
+    sfreq: float
+    bands: List[Tuple[float, float]]
+    order: int = 4
+    cov_estimator: str = "oas"
+    spd_epsilon: float = 1e-6
+    spd_tol: float = 1e-10
+    ts_models: list = field(default_factory=list)
+    fitted_: bool = False
+    spd_fix_counts_: List[int] = field(default_factory=list)
+
+    def _compute_band_covs(self, X: np.ndarray, band: Tuple[float, float]):
+        Xb = bandpass_epochs(X, self.sfreq, band, order=self.order)
+        covs, info = compute_covariances(
+            Xb,
+            estimator=self.cov_estimator,
+            spd_epsilon=self.spd_epsilon,
+            spd_tol=self.spd_tol,
+        )
+        return covs, info
+
+    def fit_transform(self, X: np.ndarray) -> np.ndarray:
+        _, TangentSpace = _require_pyriemann()
+        self.ts_models = []
+        self.spd_fix_counts_ = []
+        feats = []
+        for band in self.bands:
+            covs, info = self._compute_band_covs(X, band)
+            ts = TangentSpace(metric="riemann")
+            feats.append(ts.fit_transform(covs))
+            self.ts_models.append(ts)
+            self.spd_fix_counts_.append(info["n_spd_fixed"])
+        self.fitted_ = True
+        return np.concatenate(feats, axis=1).astype(np.float32, copy=False)
+
+    def transform(self, X: np.ndarray) -> np.ndarray:
+        if not self.fitted_:
+            raise RuntimeError("TangentSpaceBandModel must be fit before transform.")
+        feats = []
+        for band, ts in zip(self.bands, self.ts_models):
+            covs, _ = self._compute_band_covs(X, band)
+            feats.append(ts.transform(covs))
+        return np.concatenate(feats, axis=1).astype(np.float32, copy=False)
+
+
+def filter_bank_covariances(
+    X: np.ndarray,
+    sfreq: float,
+    bands: Sequence[Sequence[float]],
+    order: int = 4,
+    estimator: str = "oas",
+    spd_epsilon: float = 1e-6,
+    spd_tol: float = 1e-10,
+):
+    covs_by_band = []
+    infos = []
+    for band in bands:
+        Xb = bandpass_epochs(X, sfreq, band, order=order)
+        covs, info = compute_covariances(Xb, estimator=estimator, spd_epsilon=spd_epsilon, spd_tol=spd_tol)
+        covs_by_band.append(covs)
+        infos.append(info)
+    return covs_by_band, infos
