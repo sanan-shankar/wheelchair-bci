@@ -1,0 +1,55 @@
+paths:
+  data_root: /Users/sanan/Desktop/ML/my-ml1/files
+
+seed: 20260223
+
+split:
+  seed: 20260223
+  train_subjects: [S001, S002]
+  test_subjects: [S003]
+
+data:
+  channels:
+    mode: motor23
+  preprocess:
+    l_freq: 8.0
+    h_freq: 30.0
+    notch_freqs: []
+    reference: average
+    rest_zscore: false
+  epoching:
+    tmin: 0.5
+    tmax: 4.0
+    baseline_stride_samples: null
+  cache:
+    enabled: true
+    epochs: true
+    covs: true
+    features: false
+
+features:
+  cov_estimator: oas
+  spd_epsilon: 1.0e-6
+  spd_tol: 1.0e-10
+  filter_bank:
+    enabled: true
+    bands:
+      - [8.0, 12.0]
+      - [12.0, 16.0]
+      - [16.0, 20.0]
+      - [20.0, 30.0]
+    order: 4
+    fusion: ts_concat
+
+model:
+  stage_a:
+    kind: ts_logreg
+  stage_b:
+    kind: ts_logreg
+  calibration:
+    enabled: false
+
+evaluation:
+  save_plots: true
+  plot_channels: [C3, C4, CZ]
+  subsets: [combined, executed_only, imagery_only]
