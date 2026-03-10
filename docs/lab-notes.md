@@ -50,3 +50,20 @@ movements mixed together, and so is class 2.
 So the labels have been wrong the entire time.
 
 Writing up a proper post-mortem before touching any more code.
+
+## 2026-03-04
+
+Riemann pipeline, first full run. 100 train subjects, 9 held out.
+
+```
+end_to_end   combined        bal_acc=0.245  macro_f1=0.196
+stage_a      combined        bal_acc=0.585  macro_f1=0.554
+stage_a      executed_only   bal_acc=0.628
+stage_a      imagery_only    bal_acc=0.433
+```
+
+Above chance (0.20) but not by much. Interesting bit is Stage A: 0.628 on
+executed movement, 0.433 on imagery - i.e. worse than a coin flip on the
+thing we actually care about. Executed movement is doing all the work.
+
+The hierarchy is doing its job though. Nothing collapsed to REST.

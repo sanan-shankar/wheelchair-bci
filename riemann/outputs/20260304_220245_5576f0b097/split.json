@@ -1,0 +1,10 @@
+{
+  "seed": 20260223,
+  "test_subjects": [
+    "S003"
+  ],
+  "train_subjects": [
+    "S001",
+    "S002"
+  ]
+}
