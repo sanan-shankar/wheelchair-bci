@@ -67,3 +67,13 @@ executed movement, 0.433 on imagery - i.e. worse than a coin flip on the
 thing we actually care about. Executed movement is doing all the work.
 
 The hierarchy is doing its job though. Nothing collapsed to REST.
+
+## 2026-03-05
+
+Tried per-band MDM with majority voting instead of tangent-space concatenation.
+Slightly worse and much slower. Keeping ts_concat as the default and leaving MDM
+selectable in the config.
+
+Concatenating four bands of tangent-space vectors gives 23*24/2 = 276 features
+per band, 1104 total, from ~30k training epochs. That is probably too many
+correlated features for plain logistic regression to do anything clever with.
