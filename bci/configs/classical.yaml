@@ -1,0 +1,51 @@
+seed: 42
+experiment_name: eegmmidb_classical
+output_root: outputs
+
+dataset:
+  data_root: /Users/sanan/Desktop/ML/my-ml1/files
+  subjects: null
+  channel_mode: motor23
+  channels: null
+  tmin: 0.5
+  tmax: 4.0
+  baseline_stride_sec: 2.0
+  sfreq_expected: 160.0
+  l_freq: 8.0
+  h_freq: 30.0
+  notch_freqs: []
+  reref: average
+  montage_name: standard_1005
+  cache_enabled: true
+  cache_dir: outputs/cache
+  preload: true
+
+split:
+  seed: 42
+  n_train_subjects: 100
+  n_test_subjects: 9
+
+model:
+  stage_a:
+    feature_type: csp
+    classifier: lda_shrinkage
+    csp_n_components: 4
+    csp_reg: oas
+    lda_solver: lsqr
+    lda_shrinkage: auto
+  stage_b:
+    feature_type: csp
+    classifier: lda_shrinkage
+    csp_n_components: 6
+    csp_reg: oas
+    lda_solver: lsqr
+    lda_shrinkage: auto
+
+plots:
+  enabled: true
+  psd_per_subject: true
+  max_psd_subjects: 2
+
+runtime:
+  n_jobs: 1
+  verbose: false
