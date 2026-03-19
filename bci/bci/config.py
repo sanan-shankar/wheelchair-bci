@@ -2,7 +2,18 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
+
+
+DEFAULT_FB_BANDS: List[Tuple[float, float]] = [
+    (8.0, 12.0),
+    (10.0, 14.0),
+    (12.0, 16.0),
+    (16.0, 20.0),
+    (20.0, 24.0),
+    (24.0, 28.0),
+    (26.0, 30.0),
+]
 
 
 @dataclass
@@ -37,21 +48,46 @@ class DatasetConfig:
 
 @dataclass
 class StageModelConfig:
-    feature_type: str = "csp"  # csp | csp_lda
-    classifier: str = "lda_shrinkage"  # linear_svm | lda_shrinkage
+    feature_type: str = "fbcsp"  # fbcsp | csp | csp_lda
+    classifier: str = "linear_svm"  # linear_svm | lda_shrinkage
     csp_n_components: int = 4
     csp_reg: str = "oas"
     svm_c: float = 1.0
     lda_solver: str = "lsqr"
     lda_shrinkage: str = "auto"
+    decim: int = 1
+    crop_tmin_sec: Optional[float] = None
+    crop_tmax_sec: Optional[float] = None
+    rest_active_strategy: str = "direct_binary"  # direct_binary | runkind_routed_binary | runkind_tasktype_routed_binary
+    active_strategy: str = "direct_4class"  # direct_4class | factorized_binary | tasktype_routed_binary (stage_b only)
+    baseline_rest_weight: float = 1.0  # stage_a only, applied to baseline REST rows if meta is provided
+    task_rest_weight: float = 1.0  # stage_a only, applied to task-run REST rows if meta is provided
+    bands: List[Tuple[float, float]] = field(default_factory=lambda: list(DEFAULT_FB_BANDS))
 
     def validate(self) -> None:
-        if self.feature_type not in {"csp", "csp_lda"}:
+        if self.feature_type not in {"fbcsp", "csp", "csp_lda"}:
             raise ValueError(f"Unsupported feature_type: {self.feature_type}")
         if self.classifier not in {"linear_svm", "lda_shrinkage"}:
             raise ValueError(f"Unsupported classifier: {self.classifier}")
         if self.csp_n_components <= 0:
             raise ValueError("csp_n_components must be > 0")
+        if int(self.decim) < 1:
+            raise ValueError("decim must be >= 1")
+        if self.crop_tmin_sec is not None and self.crop_tmin_sec < 0:
+            raise ValueError("crop_tmin_sec must be >= 0 when provided")
+        if self.crop_tmax_sec is not None and self.crop_tmax_sec < 0:
+            raise ValueError("crop_tmax_sec must be >= 0 when provided")
+        if self.crop_tmin_sec is not None and self.crop_tmax_sec is not None and self.crop_tmax_sec <= self.crop_tmin_sec:
+            raise ValueError("crop_tmax_sec must be > crop_tmin_sec")
+        if self.rest_active_strategy not in {"direct_binary", "runkind_routed_binary", "runkind_tasktype_routed_binary"}:
+            raise ValueError(f"Unsupported rest_active_strategy: {self.rest_active_strategy}")
+        if self.active_strategy not in {"direct_4class", "factorized_binary", "tasktype_routed_binary"}:
+            raise ValueError(f"Unsupported active_strategy: {self.active_strategy}")
+        if float(self.baseline_rest_weight) <= 0 or float(self.task_rest_weight) <= 0:
+            raise ValueError("baseline_rest_weight and task_rest_weight must be > 0")
+        for band in self.bands:
+            if len(band) != 2 or band[0] >= band[1]:
+                raise ValueError(f"Invalid band: {band}")
 
 
 @dataclass
@@ -110,16 +146,37 @@ class TrainConfig:
         return asdict(self)
 
 
+def _norm_bands(bands: List[Any]) -> List[Tuple[float, float]]:
+    out: List[Tuple[float, float]] = []
+    for band in bands:
+        if isinstance(band, (list, tuple)) and len(band) == 2:
+            out.append((float(band[0]), float(band[1])))
+        else:
+            raise ValueError(f"Invalid band spec: {band}")
+    return out
+
+
 def _stage_from_dict(d: Dict[str, Any]) -> StageModelConfig:
-    return StageModelConfig(
-        feature_type=d.get("feature_type", "csp"),
-        classifier=d.get("classifier", "lda_shrinkage"),
+    cfg = StageModelConfig(
+        feature_type=d.get("feature_type", "fbcsp"),
+        classifier=d.get("classifier", "linear_svm"),
         csp_n_components=int(d.get("csp_n_components", 4)),
         csp_reg=str(d.get("csp_reg", "oas")),
         svm_c=float(d.get("svm_c", 1.0)),
         lda_solver=str(d.get("lda_solver", "lsqr")),
         lda_shrinkage=str(d.get("lda_shrinkage", "auto")),
+        decim=int(d.get("decim", 1)),
+        crop_tmin_sec=(None if d.get("crop_tmin_sec", None) is None else float(d.get("crop_tmin_sec"))),
+        crop_tmax_sec=(None if d.get("crop_tmax_sec", None) is None else float(d.get("crop_tmax_sec"))),
+        rest_active_strategy=str(d.get("rest_active_strategy", "direct_binary")),
+        active_strategy=str(d.get("active_strategy", "direct_4class")),
+        baseline_rest_weight=float(d.get("baseline_rest_weight", 1.0)),
+        task_rest_weight=float(d.get("task_rest_weight", 1.0)),
+        bands=_norm_bands(d.get("bands", DEFAULT_FB_BANDS)),
     )
+    if cfg.feature_type == "csp_lda" and d.get("classifier") is None:
+        cfg.classifier = "lda_shrinkage"
+    return cfg
 
 
 def train_config_from_dict(d: Dict[str, Any]) -> TrainConfig:
@@ -179,9 +236,14 @@ def train_config_from_dict(d: Dict[str, Any]) -> TrainConfig:
 
 
 def load_train_config(path: str | Path) -> TrainConfig:
-    import yaml
-
-    with Path(path).open("r", encoding="utf-8") as f:
+    try:
+        import yaml
+    except ModuleNotFoundError as exc:
+        raise ModuleNotFoundError(
+            "PyYAML is required to load configs. Install with `python -m pip install PyYAML`."
+        ) from exc
+    path = Path(path)
+    with path.open("r", encoding="utf-8") as f:
         data = yaml.safe_load(f) or {}
     if not isinstance(data, dict):
         raise ValueError(f"Config root must be a mapping: {path}")
@@ -189,8 +251,12 @@ def load_train_config(path: str | Path) -> TrainConfig:
 
 
 def save_train_config_yaml(cfg: TrainConfig, path: str | Path) -> None:
-    import yaml
-
+    try:
+        import yaml
+    except ModuleNotFoundError as exc:
+        raise ModuleNotFoundError(
+            "PyYAML is required to save configs. Install with `python -m pip install PyYAML`."
+        ) from exc
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as f:
