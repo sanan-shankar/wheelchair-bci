@@ -27,19 +27,45 @@ split:
 
 model:
   stage_a:
-    feature_type: csp
+    feature_type: csp_lda
     classifier: lda_shrinkage
     csp_n_components: 4
     csp_reg: oas
+    svm_c: 1.0
     lda_solver: lsqr
     lda_shrinkage: auto
+    decim: 2
+    rest_active_strategy: runkind_tasktype_routed_binary
+    baseline_rest_weight: 1.0
+    task_rest_weight: 1.0
+    bands:
+      - [8.0, 12.0]
+      - [10.0, 14.0]
+      - [12.0, 16.0]
+      - [16.0, 20.0]
+      - [20.0, 24.0]
+      - [24.0, 28.0]
+      - [26.0, 30.0]
   stage_b:
-    feature_type: csp
+    feature_type: csp_lda
     classifier: lda_shrinkage
     csp_n_components: 6
     csp_reg: oas
+    svm_c: 1.0
     lda_solver: lsqr
     lda_shrinkage: auto
+    decim: 2
+    active_strategy: tasktype_routed_binary
+    crop_tmin_sec: 0.5
+    crop_tmax_sec: 3.0
+    bands:
+      - [8.0, 12.0]
+      - [10.0, 14.0]
+      - [12.0, 16.0]
+      - [16.0, 20.0]
+      - [20.0, 24.0]
+      - [24.0, 28.0]
+      - [26.0, 30.0]
 
 plots:
   enabled: true
