@@ -77,3 +77,22 @@ selectable in the config.
 Concatenating four bands of tangent-space vectors gives 23*24/2 = 276 features
 per band, 1104 total, from ~30k training epochs. That is probably too many
 correlated features for plain logistic regression to do anything clever with.
+
+## 2026-03-13
+
+Classical CSP+LDA run finished.
+
+```
+end_to_end   combined   bal_acc=0.361  macro_f1=0.325
+end_to_end   executed   bal_acc=0.388
+end_to_end   imagined   bal_acc=0.336
+stage_a      combined   bal_acc=0.626
+```
+
+Comfortably better than Riemann end-to-end (0.361 vs 0.245) and the
+executed/imagined gap is much smaller. Filter-bank CSP over seven overlapping
+bands plus shrinkage LDA is a genuinely decent baseline.
+
+Routing Stage B by task type helped more than anything else I tried here - if
+you already know the trial is an LR trial, LEFT vs RIGHT is a two-class problem
+rather than a four-class one.

@@ -1,0 +1,13 @@
+{
+  "n_test_subjects": 1,
+  "n_total_subjects": 3,
+  "n_train_subjects": 2,
+  "seed": 7,
+  "test_subjects": [
+    "S002"
+  ],
+  "train_subjects": [
+    "S001",
+    "S003"
+  ]
+}

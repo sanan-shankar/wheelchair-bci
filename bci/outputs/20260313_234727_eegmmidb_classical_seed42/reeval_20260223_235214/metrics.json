@@ -1,0 +1,1110 @@
+{
+  "confusion_pngs": [
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_executed_stage_a_rest_vs_active_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_executed_stage_b_active_4class_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_executed_end_to_end_5class_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_imagined_stage_a_rest_vs_active_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_imagined_stage_b_active_4class_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_imagined_end_to_end_5class_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_combined_stage_a_rest_vs_active_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_combined_stage_b_active_4class_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_combined_end_to_end_5class_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_all_stage_a_rest_vs_active_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_all_stage_b_active_4class_confusion.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/heldout_reeval_all_end_to_end_5class_confusion.png"
+  ],
+  "eval_dir": "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214",
+  "heldout_predictions_csv": "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/heldout_predictions.csv.gz",
+  "metrics": {
+    "global_prediction_summary": {
+      "end_to_end_pred_counts": {
+        "BOTH_FEET": 533,
+        "BOTH_FISTS": 240,
+        "LEFT_FIST": 457,
+        "REST": 2132,
+        "RIGHT_FIST": 389
+      },
+      "stage_a_pred_active_rate": 0.43161823513729675,
+      "stage_a_pred_counts": {
+        "ACTIVE": 1619,
+        "REST": 2132
+      },
+      "stage_a_true_counts": {
+        "ACTIVE": 1609,
+        "REST": 2142
+      },
+      "stage_b_pred_counts": {
+        "BOTH_FEET": 815,
+        "BOTH_FISTS": 799,
+        "LEFT_FIST": 1140,
+        "RIGHT_FIST": 997
+      },
+      "true_label_counts": {
+        "BOTH_FEET": 406,
+        "BOTH_FISTS": 398,
+        "LEFT_FIST": 404,
+        "REST": 2142,
+        "RIGHT_FIST": 401
+      }
+    },
+    "n_samples": 3751,
+    "pain_points_addressed": [
+      "channel cleaning mismatch via canonical uppercase + montage remap",
+      "baseline/task n_times mismatch guarded by shared 561-sample epoch math",
+      "REST dominance handled with class/sample weights and hierarchical gating",
+      "subject-only split avoids window-level leakage",
+      "LR vs FF mapping centralized in constants + unit tests",
+      "reproducibility via seeds, saved splits/configs/metrics",
+      "CPU efficiency via optional dataset cache and smoke config",
+      "interpretability via PSD/ERD/CSP visual outputs",
+      "shape mismatch errors include file/run context",
+      "clear outputs with saved JSON + confusion PNGs + progress bars",
+      "environment fragility handled by dependency checks and requirements.txt",
+      "matplotlib cache permission issues mitigated by local MPLCONFIGDIR"
+    ],
+    "subsets": {
+      "all": {
+        "end_to_end_5class": {
+          "accuracy": 0.5035990402559317,
+          "balanced_accuracy": 0.3613957323786532,
+          "confusion_matrix": [
+            [
+              1430,
+              212,
+              165,
+              89,
+              246
+            ],
+            [
+              168,
+              128,
+              108,
+              0,
+              0
+            ],
+            [
+              168,
+              117,
+              116,
+              0,
+              0
+            ],
+            [
+              176,
+              0,
+              0,
+              75,
+              147
+            ],
+            [
+              190,
+              0,
+              0,
+              76,
+              140
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.6676003734827264,
+              0.09897292250233426,
+              0.07703081232492998,
+              0.041549953314659195,
+              0.11484593837535013
+            ],
+            [
+              0.4158415841584158,
+              0.31683168316831684,
+              0.26732673267326734,
+              0.0,
+              0.0
+            ],
+            [
+              0.41895261845386533,
+              0.29177057356608477,
+              0.2892768079800499,
+              0.0,
+              0.0
+            ],
+            [
+              0.44221105527638194,
+              0.0,
+              0.0,
+              0.1884422110552764,
+              0.3693467336683417
+            ],
+            [
+              0.46798029556650245,
+              0.0,
+              0.0,
+              0.18719211822660098,
+              0.3448275862068966
+            ]
+          ],
+          "label_names": [
+            "REST",
+            "LEFT_FIST",
+            "RIGHT_FIST",
+            "BOTH_FISTS",
+            "BOTH_FEET"
+          ],
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "macro_f1": 0.3586922464092818,
+          "n_samples": 3751,
+          "per_class_recall": {
+            "BOTH_FEET": 0.3448275862068966,
+            "BOTH_FISTS": 0.1884422110552764,
+            "LEFT_FIST": 0.31683168316831684,
+            "REST": 0.6676003734827264,
+            "RIGHT_FIST": 0.2892768079800499
+          },
+          "pred_label_counts": {
+            "BOTH_FEET": 533,
+            "BOTH_FISTS": 240,
+            "LEFT_FIST": 457,
+            "REST": 2132,
+            "RIGHT_FIST": 389
+          },
+          "true_label_counts": {
+            "BOTH_FEET": 406,
+            "BOTH_FISTS": 398,
+            "LEFT_FIST": 404,
+            "REST": 2142,
+            "RIGHT_FIST": 401
+          }
+        },
+        "n_samples": 3751,
+        "stage_a_rest_vs_active": {
+          "accuracy": 0.6230338576379633,
+          "balanced_accuracy": 0.6156522687798964,
+          "confusion_matrix": [
+            [
+              1430,
+              712
+            ],
+            [
+              702,
+              907
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.6676003734827264,
+              0.33239962651727356
+            ],
+            [
+              0.4362958359229335,
+              0.5637041640770665
+            ]
+          ],
+          "label_names": [
+            "REST",
+            "ACTIVE"
+          ],
+          "labels": [
+            0,
+            1
+          ],
+          "macro_f1": 0.6155601229067837,
+          "n_samples": 3751,
+          "per_class_recall": {
+            "ACTIVE": 0.5637041640770665,
+            "REST": 0.6676003734827264
+          },
+          "pred_label_counts": {
+            "ACTIVE": 1619,
+            "REST": 2132
+          },
+          "true_label_counts": {
+            "ACTIVE": 1609,
+            "REST": 2142
+          }
+        },
+        "stage_b_active_4class": {
+          "accuracy": 0.5326289620882536,
+          "balanced_accuracy": 0.5330408050794,
+          "confusion_matrix": [
+            [
+              159,
+              245,
+              0,
+              0
+            ],
+            [
+              126,
+              275,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              221,
+              177
+            ],
+            [
+              0,
+              0,
+              204,
+              202
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.3935643564356436,
+              0.6064356435643564,
+              0.0,
+              0.0
+            ],
+            [
+              0.314214463840399,
+              0.685785536159601,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.5552763819095478,
+              0.44472361809045224
+            ],
+            [
+              0.0,
+              0.0,
+              0.5024630541871922,
+              0.4975369458128079
+            ]
+          ],
+          "label_names": [
+            "LEFT_FIST",
+            "RIGHT_FIST",
+            "BOTH_FISTS",
+            "BOTH_FEET"
+          ],
+          "labels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "macro_f1": 0.5276061657208828,
+          "n_samples": 1609,
+          "per_class_recall": {
+            "BOTH_FEET": 0.4975369458128079,
+            "BOTH_FISTS": 0.5552763819095478,
+            "LEFT_FIST": 0.3935643564356436,
+            "RIGHT_FIST": 0.685785536159601
+          },
+          "pred_label_counts": {
+            "BOTH_FEET": 379,
+            "BOTH_FISTS": 425,
+            "LEFT_FIST": 285,
+            "RIGHT_FIST": 520
+          },
+          "true_label_counts": {
+            "BOTH_FEET": 406,
+            "BOTH_FISTS": 398,
+            "LEFT_FIST": 404,
+            "RIGHT_FIST": 401
+          }
+        }
+      },
+      "combined": {
+        "end_to_end_5class": {
+          "accuracy": 0.4233508826262001,
+          "balanced_accuracy": 0.33997442311420667,
+          "confusion_matrix": [
+            [
+              908,
+              212,
+              165,
+              89,
+              246
+            ],
+            [
+              168,
+              128,
+              108,
+              0,
+              0
+            ],
+            [
+              168,
+              117,
+              116,
+              0,
+              0
+            ],
+            [
+              176,
+              0,
+              0,
+              75,
+              147
+            ],
+            [
+              190,
+              0,
+              0,
+              76,
+              140
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.5604938271604938,
+              0.1308641975308642,
+              0.10185185185185185,
+              0.05493827160493827,
+              0.15185185185185185
+            ],
+            [
+              0.4158415841584158,
+              0.31683168316831684,
+              0.26732673267326734,
+              0.0,
+              0.0
+            ],
+            [
+              0.41895261845386533,
+              0.29177057356608477,
+              0.2892768079800499,
+              0.0,
+              0.0
+            ],
+            [
+              0.44221105527638194,
+              0.0,
+              0.0,
+              0.1884422110552764,
+              0.3693467336683417
+            ],
+            [
+              0.46798029556650245,
+              0.0,
+              0.0,
+              0.18719211822660098,
+              0.3448275862068966
+            ]
+          ],
+          "label_names": [
+            "REST",
+            "LEFT_FIST",
+            "RIGHT_FIST",
+            "BOTH_FISTS",
+            "BOTH_FEET"
+          ],
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "macro_f1": 0.33730559140986854,
+          "n_samples": 3229,
+          "per_class_recall": {
+            "BOTH_FEET": 0.3448275862068966,
+            "BOTH_FISTS": 0.1884422110552764,
+            "LEFT_FIST": 0.31683168316831684,
+            "REST": 0.5604938271604938,
+            "RIGHT_FIST": 0.2892768079800499
+          },
+          "pred_label_counts": {
+            "BOTH_FEET": 533,
+            "BOTH_FISTS": 240,
+            "LEFT_FIST": 457,
+            "REST": 1610,
+            "RIGHT_FIST": 389
+          },
+          "true_label_counts": {
+            "BOTH_FEET": 406,
+            "BOTH_FISTS": 398,
+            "LEFT_FIST": 404,
+            "REST": 1620,
+            "RIGHT_FIST": 401
+          }
+        },
+        "n_samples": 3229,
+        "stage_a_rest_vs_active": {
+          "accuracy": 0.5620935274078662,
+          "balanced_accuracy": 0.5620989956187801,
+          "confusion_matrix": [
+            [
+              908,
+              712
+            ],
+            [
+              702,
+              907
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.5604938271604938,
+              0.43950617283950616
+            ],
+            [
+              0.4362958359229335,
+              0.5637041640770665
+            ]
+          ],
+          "label_names": [
+            "REST",
+            "ACTIVE"
+          ],
+          "labels": [
+            0,
+            1
+          ],
+          "macro_f1": 0.5620934854082507,
+          "n_samples": 3229,
+          "per_class_recall": {
+            "ACTIVE": 0.5637041640770665,
+            "REST": 0.5604938271604938
+          },
+          "pred_label_counts": {
+            "ACTIVE": 1619,
+            "REST": 1610
+          },
+          "true_label_counts": {
+            "ACTIVE": 1609,
+            "REST": 1620
+          }
+        },
+        "stage_b_active_4class": {
+          "accuracy": 0.5326289620882536,
+          "balanced_accuracy": 0.5330408050794,
+          "confusion_matrix": [
+            [
+              159,
+              245,
+              0,
+              0
+            ],
+            [
+              126,
+              275,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              221,
+              177
+            ],
+            [
+              0,
+              0,
+              204,
+              202
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.3935643564356436,
+              0.6064356435643564,
+              0.0,
+              0.0
+            ],
+            [
+              0.314214463840399,
+              0.685785536159601,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.5552763819095478,
+              0.44472361809045224
+            ],
+            [
+              0.0,
+              0.0,
+              0.5024630541871922,
+              0.4975369458128079
+            ]
+          ],
+          "label_names": [
+            "LEFT_FIST",
+            "RIGHT_FIST",
+            "BOTH_FISTS",
+            "BOTH_FEET"
+          ],
+          "labels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "macro_f1": 0.5276061657208828,
+          "n_samples": 1609,
+          "per_class_recall": {
+            "BOTH_FEET": 0.4975369458128079,
+            "BOTH_FISTS": 0.5552763819095478,
+            "LEFT_FIST": 0.3935643564356436,
+            "RIGHT_FIST": 0.685785536159601
+          },
+          "pred_label_counts": {
+            "BOTH_FEET": 379,
+            "BOTH_FISTS": 425,
+            "LEFT_FIST": 285,
+            "RIGHT_FIST": 520
+          },
+          "true_label_counts": {
+            "BOTH_FEET": 406,
+            "BOTH_FISTS": 398,
+            "LEFT_FIST": 404,
+            "RIGHT_FIST": 401
+          }
+        }
+      },
+      "executed": {
+        "end_to_end_5class": {
+          "accuracy": 0.4479553903345725,
+          "balanced_accuracy": 0.34834561010886284,
+          "confusion_matrix": [
+            [
+              495,
+              96,
+              70,
+              33,
+              116
+            ],
+            [
+              85,
+              67,
+              48,
+              0,
+              0
+            ],
+            [
+              89,
+              59,
+              54,
+              0,
+              0
+            ],
+            [
+              85,
+              0,
+              0,
+              32,
+              80
+            ],
+            [
+              93,
+              0,
+              0,
+              37,
+              75
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.6111111111111112,
+              0.11851851851851852,
+              0.08641975308641975,
+              0.040740740740740744,
+              0.14320987654320988
+            ],
+            [
+              0.425,
+              0.335,
+              0.24,
+              0.0,
+              0.0
+            ],
+            [
+              0.4405940594059406,
+              0.29207920792079206,
+              0.26732673267326734,
+              0.0,
+              0.0
+            ],
+            [
+              0.43147208121827413,
+              0.0,
+              0.0,
+              0.16243654822335024,
+              0.40609137055837563
+            ],
+            [
+              0.45365853658536587,
+              0.0,
+              0.0,
+              0.18048780487804877,
+              0.36585365853658536
+            ]
+          ],
+          "label_names": [
+            "REST",
+            "LEFT_FIST",
+            "RIGHT_FIST",
+            "BOTH_FISTS",
+            "BOTH_FEET"
+          ],
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "macro_f1": 0.34658875407898504,
+          "n_samples": 1614,
+          "per_class_recall": {
+            "BOTH_FEET": 0.36585365853658536,
+            "BOTH_FISTS": 0.16243654822335024,
+            "LEFT_FIST": 0.335,
+            "REST": 0.6111111111111112,
+            "RIGHT_FIST": 0.26732673267326734
+          },
+          "pred_label_counts": {
+            "BOTH_FEET": 271,
+            "BOTH_FISTS": 102,
+            "LEFT_FIST": 222,
+            "REST": 847,
+            "RIGHT_FIST": 172
+          },
+          "true_label_counts": {
+            "BOTH_FEET": 205,
+            "BOTH_FISTS": 197,
+            "LEFT_FIST": 200,
+            "REST": 810,
+            "RIGHT_FIST": 202
+          }
+        },
+        "n_samples": 1614,
+        "stage_a_rest_vs_active": {
+          "accuracy": 0.5867410161090458,
+          "balanced_accuracy": 0.5866500829187397,
+          "confusion_matrix": [
+            [
+              495,
+              315
+            ],
+            [
+              352,
+              452
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.6111111111111112,
+              0.3888888888888889
+            ],
+            [
+              0.43781094527363185,
+              0.5621890547263682
+            ]
+          ],
+          "label_names": [
+            "REST",
+            "ACTIVE"
+          ],
+          "labels": [
+            0,
+            1
+          ],
+          "macro_f1": 0.5864474806839568,
+          "n_samples": 1614,
+          "per_class_recall": {
+            "ACTIVE": 0.5621890547263682,
+            "REST": 0.6111111111111112
+          },
+          "pred_label_counts": {
+            "ACTIVE": 767,
+            "REST": 847
+          },
+          "true_label_counts": {
+            "ACTIVE": 804,
+            "REST": 810
+          }
+        },
+        "stage_b_active_4class": {
+          "accuracy": 0.5335820895522388,
+          "balanced_accuracy": 0.5337206108409529,
+          "confusion_matrix": [
+            [
+              87,
+              113,
+              0,
+              0
+            ],
+            [
+              64,
+              138,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              109,
+              88
+            ],
+            [
+              0,
+              0,
+              110,
+              95
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.435,
+              0.565,
+              0.0,
+              0.0
+            ],
+            [
+              0.31683168316831684,
+              0.6831683168316832,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.5532994923857868,
+              0.4467005076142132
+            ],
+            [
+              0.0,
+              0.0,
+              0.5365853658536586,
+              0.4634146341463415
+            ]
+          ],
+          "label_names": [
+            "LEFT_FIST",
+            "RIGHT_FIST",
+            "BOTH_FISTS",
+            "BOTH_FEET"
+          ],
+          "labels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "macro_f1": 0.5296818005233125,
+          "n_samples": 804,
+          "per_class_recall": {
+            "BOTH_FEET": 0.4634146341463415,
+            "BOTH_FISTS": 0.5532994923857868,
+            "LEFT_FIST": 0.435,
+            "RIGHT_FIST": 0.6831683168316832
+          },
+          "pred_label_counts": {
+            "BOTH_FEET": 183,
+            "BOTH_FISTS": 219,
+            "LEFT_FIST": 151,
+            "RIGHT_FIST": 251
+          },
+          "true_label_counts": {
+            "BOTH_FEET": 205,
+            "BOTH_FISTS": 197,
+            "LEFT_FIST": 200,
+            "RIGHT_FIST": 202
+          }
+        }
+      },
+      "imagined": {
+        "end_to_end_5class": {
+          "accuracy": 0.39876160990712073,
+          "balanced_accuracy": 0.33155347456671164,
+          "confusion_matrix": [
+            [
+              413,
+              116,
+              95,
+              56,
+              130
+            ],
+            [
+              83,
+              61,
+              60,
+              0,
+              0
+            ],
+            [
+              79,
+              58,
+              62,
+              0,
+              0
+            ],
+            [
+              91,
+              0,
+              0,
+              43,
+              67
+            ],
+            [
+              97,
+              0,
+              0,
+              39,
+              65
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.5098765432098765,
+              0.14320987654320988,
+              0.11728395061728394,
+              0.0691358024691358,
+              0.16049382716049382
+            ],
+            [
+              0.4068627450980392,
+              0.29901960784313725,
+              0.29411764705882354,
+              0.0,
+              0.0
+            ],
+            [
+              0.3969849246231156,
+              0.2914572864321608,
+              0.31155778894472363,
+              0.0,
+              0.0
+            ],
+            [
+              0.4527363184079602,
+              0.0,
+              0.0,
+              0.21393034825870647,
+              0.3333333333333333
+            ],
+            [
+              0.48258706467661694,
+              0.0,
+              0.0,
+              0.19402985074626866,
+              0.32338308457711445
+            ]
+          ],
+          "label_names": [
+            "REST",
+            "LEFT_FIST",
+            "RIGHT_FIST",
+            "BOTH_FISTS",
+            "BOTH_FEET"
+          ],
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "macro_f1": 0.32711147138206415,
+          "n_samples": 1615,
+          "per_class_recall": {
+            "BOTH_FEET": 0.32338308457711445,
+            "BOTH_FISTS": 0.21393034825870647,
+            "LEFT_FIST": 0.29901960784313725,
+            "REST": 0.5098765432098765,
+            "RIGHT_FIST": 0.31155778894472363
+          },
+          "pred_label_counts": {
+            "BOTH_FEET": 262,
+            "BOTH_FISTS": 138,
+            "LEFT_FIST": 235,
+            "REST": 763,
+            "RIGHT_FIST": 217
+          },
+          "true_label_counts": {
+            "BOTH_FEET": 201,
+            "BOTH_FISTS": 201,
+            "LEFT_FIST": 204,
+            "REST": 810,
+            "RIGHT_FIST": 199
+          }
+        },
+        "n_samples": 1615,
+        "stage_a_rest_vs_active": {
+          "accuracy": 0.5374613003095975,
+          "balanced_accuracy": 0.5375469672571122,
+          "confusion_matrix": [
+            [
+              413,
+              397
+            ],
+            [
+              350,
+              455
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.5098765432098765,
+              0.4901234567901235
+            ],
+            [
+              0.43478260869565216,
+              0.5652173913043478
+            ]
+          ],
+          "label_names": [
+            "REST",
+            "ACTIVE"
+          ],
+          "labels": [
+            0,
+            1
+          ],
+          "macro_f1": 0.5371482634883085,
+          "n_samples": 1615,
+          "per_class_recall": {
+            "ACTIVE": 0.5652173913043478,
+            "REST": 0.5098765432098765
+          },
+          "pred_label_counts": {
+            "ACTIVE": 852,
+            "REST": 763
+          },
+          "true_label_counts": {
+            "ACTIVE": 805,
+            "REST": 810
+          }
+        },
+        "stage_b_active_4class": {
+          "accuracy": 0.5316770186335403,
+          "balanced_accuracy": 0.5327339065829587,
+          "confusion_matrix": [
+            [
+              72,
+              132,
+              0,
+              0
+            ],
+            [
+              62,
+              137,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              112,
+              89
+            ],
+            [
+              0,
+              0,
+              94,
+              107
+            ]
+          ],
+          "confusion_matrix_row_norm": [
+            [
+              0.35294117647058826,
+              0.6470588235294118,
+              0.0,
+              0.0
+            ],
+            [
+              0.31155778894472363,
+              0.6884422110552764,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.5572139303482587,
+              0.4427860696517413
+            ],
+            [
+              0.0,
+              0.0,
+              0.46766169154228854,
+              0.5323383084577115
+            ]
+          ],
+          "label_names": [
+            "LEFT_FIST",
+            "RIGHT_FIST",
+            "BOTH_FISTS",
+            "BOTH_FEET"
+          ],
+          "labels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "macro_f1": 0.5252292399889765,
+          "n_samples": 805,
+          "per_class_recall": {
+            "BOTH_FEET": 0.5323383084577115,
+            "BOTH_FISTS": 0.5572139303482587,
+            "LEFT_FIST": 0.35294117647058826,
+            "RIGHT_FIST": 0.6884422110552764
+          },
+          "pred_label_counts": {
+            "BOTH_FEET": 196,
+            "BOTH_FISTS": 206,
+            "LEFT_FIST": 134,
+            "RIGHT_FIST": 269
+          },
+          "true_label_counts": {
+            "BOTH_FEET": 201,
+            "BOTH_FISTS": 201,
+            "LEFT_FIST": 204,
+            "RIGHT_FIST": 199
+          }
+        }
+      }
+    }
+  },
+  "model_path": "outputs/20260313_234727_eegmmidb_classical_seed42/model.joblib",
+  "plot_paths": [
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/psd_rest_vs_active_avg.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/psd_rest_vs_active_S009.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/psd_rest_vs_active_S014.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/erd_topomaps_mu_beta_active_minus_rest.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/csp_patterns_stage_a.png",
+    "outputs/20260313_234727_eegmmidb_classical_seed42/reeval_20260223_235214/plots/csp_patterns_stage_b.png"
+  ],
+  "test_shape": {
+    "X": [
+      3751,
+      23,
+      561
+    ],
+    "meta": [
+      3751,
+      8
+    ],
+    "y": [
+      3751
+    ]
+  },
+  "test_subjects": [
+    "S009",
+    "S014",
+    "S015",
+    "S037",
+    "S054",
+    "S066",
+    "S067",
+    "S078",
+    "S098"
+  ]
+}
