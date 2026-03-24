@@ -1,0 +1,48 @@
+{
+  "experiment": {
+    "name": "eegnet_flat5",
+    "seed": 42,
+    "output_root": "outputs",
+    "device": "cpu"
+  },
+  "data": {
+    "data_root": "/Users/sanan/Desktop/ML/my-ml1/files",
+    "channels": ["FC5","FC3","FC1","FCZ","FC2","FC4","FC6","C5","C3","C1","CZ","C2","C4","C6","CP5","CP3","CP1","CPZ","CP2","CP4","CP6","FZ","PZ"],
+    "sfreq": 160,
+    "tmin": 0.5,
+    "tmax": 4.0,
+    "baseline_window_len": 561,
+    "baseline_window_stride": 561,
+    "bandpass": [8.0, 30.0],
+    "notch": null,
+    "rest_zscore": true,
+    "cache": {"enabled": true, "dir": "outputs/cache", "version": "v1"}
+  },
+  "split": {
+    "seed": 42,
+    "n_train_pool": 100,
+    "n_test": 9,
+    "inner_val_count": 10,
+    "path": null
+  },
+  "model": {
+    "type": "eegnet",
+    "dropout": 0.35,
+    "eegnet": {"F1": 8, "D": 2, "F2": 16, "kernel_length": 64, "sep_kernel_length": 16}
+  },
+  "train": {
+    "num_workers": 0,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 40,
+    "patience": 8,
+    "min_delta": 0.0005,
+    "use_balanced_sampler": true,
+    "weighted_loss": true
+  },
+  "eval": {
+    "run_kinds": ["combined", "executed", "imagined"],
+    "plots": {}
+  }
+}
