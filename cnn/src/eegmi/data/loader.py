@@ -13,6 +13,7 @@ import pandas as pd
 from tqdm.auto import tqdm
 
 from eegmi.constants import ALL_RUNS, META_COLUMNS, describe_run, label_name, map_event_to_label
+from eegmi.data.cache import cache_exists, load_subject_cache, save_subject_cache
 
 
 EVENT_ID = {"T0": 1, "T1": 2, "T2": 3}
@@ -218,6 +219,9 @@ def subject_edf_paths(subject_dir: str | Path) -> list[Path]:
 
 def load_subject_epochs(subject: str, cfg: dict[str, Any]) -> tuple[np.ndarray, np.ndarray, pd.DataFrame]:
     data_cfg = cfg.get("data", cfg)
+    if data_cfg.get("cache", {}).get("enabled", False) and cache_exists(data_cfg, subject):
+        return load_subject_cache(data_cfg, subject)
+
     subject_dir = Path(data_cfg["data_root"]) / subject
     if not subject_dir.exists():
         raise FileNotFoundError(f"Subject directory not found: {subject_dir}")
@@ -232,6 +236,10 @@ def load_subject_epochs(subject: str, cfg: dict[str, Any]) -> tuple[np.ndarray, 
     X = np.concatenate(all_X, axis=0).astype(np.float32, copy=False)
     y = np.concatenate(all_y, axis=0).astype(np.int64, copy=False)
     meta = pd.concat(all_meta, axis=0, ignore_index=True).loc[:, META_COLUMNS].copy()
+
+    if data_cfg.get("cache", {}).get("enabled", False):
+        save_subject_cache(data_cfg, subject, X, y, meta)
+
     return X, y, meta
 
 
