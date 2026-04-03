@@ -1,0 +1,4 @@
+outputs/cache/
+*.pt
+*.npz
+*.parquet
