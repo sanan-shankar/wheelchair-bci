@@ -10,13 +10,17 @@ import torch
 from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
 
-from eegmi.data.dataset import EEGEpochDataset
+from eegmi.data.dataset import EEGEpochDataset, stage_targets
 from eegmi.train.checkpointing import save_checkpoint
 from eegmi.train.logging import append_jsonl, save_history
 from eegmi.train.losses import make_cross_entropy_loss
 from eegmi.train.metrics import classification_metrics
 from eegmi.train.samplers import make_balanced_sampler
 from eegmi.utils import ensure_dir
+
+
+def _dataset_targets(dataset: EEGEpochDataset) -> np.ndarray:
+    return stage_targets(dataset.y, dataset.stage)
 
 
 def _move_batch(batch, device: str):
@@ -64,7 +68,7 @@ def _make_loader(dataset, *, batch_size, num_workers, train, use_balanced_sample
     sampler = None
     shuffle = train
     if train and use_balanced_sampler:
-        sampler = make_balanced_sampler(dataset.targets)
+        sampler = make_balanced_sampler(_dataset_targets(dataset))
         shuffle = False
     return DataLoader(
         dataset,
@@ -110,7 +114,7 @@ def train_stage(
 
     model = model.to(device)
     criterion, class_weights = make_cross_entropy_loss(
-        train_dataset.targets, n_classes=n_classes, weighted=weighted_loss, device=device
+        _dataset_targets(train_dataset), n_classes=n_classes, weighted=weighted_loss, device=device
     )
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
 
