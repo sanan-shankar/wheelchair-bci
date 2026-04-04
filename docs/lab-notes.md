@@ -96,3 +96,19 @@ bands plus shrinkage LDA is a genuinely decent baseline.
 Routing Stage B by task type helped more than anything else I tried here - if
 you already know the trial is an LR trial, LEFT vs RIGHT is a two-class problem
 rather than a four-class one.
+
+## 2026-03-29
+
+CNN, flat 5-class, EEGNet, weighted CE, balanced sampler.
+
+Predicted counts on the validation subjects:
+
+```
+REST 18244  LEFT 402  RIGHT 233  FISTS 511  FEET 190
+```
+
+Same failure as the notebook, six weeks later, with better plumbing. Weighted
+loss and a balanced sampler are not enough on their own.
+
+Switching the CNN to the same Stage A / Stage B split the other two pipelines
+use. Should have started there.
