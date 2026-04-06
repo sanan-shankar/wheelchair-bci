@@ -16,6 +16,7 @@ if __package__ in {None, ""}:
 
 from eegmi.config import config_hash, load_config
 from eegmi.constants import LABEL_TO_NAME, STAGE_A_LABELS, STAGE_B_LABELS
+from eegmi.data.augment import build_augmenter
 from eegmi.data.dataset import EEGEpochDataset, subset_indices
 from eegmi.data.loader import load_eegmmidb_epochs
 from eegmi.data.splits import discover_subjects, load_subject_split, make_subject_split, save_subject_split, split_hash
@@ -55,9 +56,12 @@ def _save_split(run_dir: Path, cfg: dict[str, Any]):
     return split
 
 
-def _make_dataset(X, y, meta, *, subjects, stage, active_only=False, run_kind=None):
+def _make_dataset(X, y, meta, *, subjects, stage, active_only=False, run_kind=None,
+                  cfg=None, train=False):
     idx = subset_indices(y, meta, subjects=subjects, run_kind=run_kind, active_only=active_only)
-    return EEGEpochDataset(X, y, meta, stage=stage, add_channel_dim=True, indices=idx)
+    augmenter = build_augmenter(cfg.get("augmentation"), seed=int(cfg["experiment"]["seed"])) if (train and cfg) else None
+    return EEGEpochDataset(X, y, meta, stage=stage, add_channel_dim=True, indices=idx,
+                           augmenter=augmenter)
 
 
 def _train_all_stages(cfg: dict[str, Any], run_dir: Path) -> dict[str, Any]:
@@ -73,7 +77,7 @@ def _train_all_stages(cfg: dict[str, Any], run_dir: Path) -> dict[str, Any]:
     n_chans = int(X.shape[1])
 
     # ---- Stage A: REST vs ACTIVE -------------------------------------------------
-    a_train = _make_dataset(X, y, meta, subjects=split.train_inner, stage="stage_a")
+    a_train = _make_dataset(X, y, meta, subjects=split.train_inner, stage="stage_a", cfg=cfg, train=True)
     a_val = _make_dataset(X, y, meta, subjects=split.val_inner, stage="stage_a")
     stage_a_names = [STAGE_A_LABELS[i] for i in range(2)]
     model_a = build_model(cfg["model"], n_chans=n_chans, n_times=n_times, n_classes=2)
@@ -92,7 +96,7 @@ def _train_all_stages(cfg: dict[str, Any], run_dir: Path) -> dict[str, Any]:
     gc.collect()
 
     # ---- Stage B: 4-class active only --------------------------------------------
-    b_train = _make_dataset(X, y, meta, subjects=split.train_inner, stage="stage_b", active_only=True)
+    b_train = _make_dataset(X, y, meta, subjects=split.train_inner, stage="stage_b", active_only=True, cfg=cfg, train=True)
     b_val = _make_dataset(X, y, meta, subjects=split.val_inner, stage="stage_b", active_only=True)
     stage_b_names = [STAGE_B_LABELS[i] for i in range(4)]
     model_b = build_model(cfg["model"], n_chans=n_chans, n_times=n_times, n_classes=4)
