@@ -1,0 +1,102 @@
+{
+  "channel_cleaning_example": [
+    "FC5",
+    "C5",
+    "POZ"
+  ],
+  "data_root": "/Users/sanan/Desktop/ML/my-ml1/files",
+  "file_audit": {
+    "S003": {
+      "exists": true,
+      "missing_edf": [],
+      "n_found_edf": 14
+    }
+  },
+  "issues": [],
+  "label_mapping_examples": {
+    "R01": {
+      "run_kind": "baseline",
+      "task_type": "BL"
+    },
+    "R03": {
+      "run_kind": "executed",
+      "task_type": "LR"
+    },
+    "R04": {
+      "run_kind": "imagined",
+      "task_type": "LR"
+    },
+    "R05": {
+      "run_kind": "executed",
+      "task_type": "FF"
+    },
+    "R06": {
+      "run_kind": "imagined",
+      "task_type": "FF"
+    }
+  },
+  "pain_points": [
+    "channel cleaning with strict validation and stable reordering",
+    "baseline/task window shape mismatch handled by fixed-length baseline segmentation",
+    "subject leakage prevention using deterministic saved subject splits",
+    "REST dominance mitigation via weighted CE, optional balanced sampler, hierarchical decoding",
+    "LR vs FF label mapping correctness tests and audit summaries",
+    "CPU efficiency with float32, caching, compact models, and modest batch sizes",
+    "overfitting controls using inner validation subjects and early stopping",
+    "reproducibility via seeds, saved configs/splits, and checkpoint metadata hashes",
+    "model collapse to REST diagnostics via confusion matrices and class histograms",
+    "clear errors and explicit audit output for missing files/channels/shape mismatches"
+  ],
+  "status": "ok",
+  "subjects": [
+    "S003"
+  ],
+  "summary": {
+    "event_desc_counts": {
+      "T0": 214,
+      "T1": 88,
+      "T2": 92
+    },
+    "label_counts": {
+      "FEET": 47,
+      "FISTS": 43,
+      "LEFT": 45,
+      "REST": 214,
+      "RIGHT": 45
+    },
+    "run_kind_counts": {
+      "baseline": 34,
+      "executed": 180,
+      "imagined": 180
+    },
+    "shape_checks": {
+      "X_dtype": "float32",
+      "X_shape": [
+        394,
+        23,
+        561
+      ],
+      "baseline_window_len": 561,
+      "expected_n_times": 561,
+      "meta_columns": [
+        "subject",
+        "run",
+        "run_kind",
+        "task_type",
+        "label",
+        "label_name",
+        "event_desc",
+        "file"
+      ],
+      "y_dtype": "int64"
+    },
+    "subject_counts": {
+      "S003": 394
+    },
+    "task_type_counts": {
+      "BL": 34,
+      "FF": 180,
+      "LR": 180
+    }
+  }
+}
