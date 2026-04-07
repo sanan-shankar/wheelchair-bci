@@ -112,3 +112,11 @@ loss and a balanced sampler are not enough on their own.
 
 Switching the CNN to the same Stage A / Stage B split the other two pipelines
 use. Should have started there.
+
+## 2026-04-01
+
+Hierarchical CNN. Stage A 0.62 balanced on the inner validation subjects, Stage
+B 0.44 over four classes. End to end 0.52.
+
+Better than the classical pipeline, worse than I want. Stage B is the bottleneck
+now, not REST.
