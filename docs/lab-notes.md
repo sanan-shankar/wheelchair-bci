@@ -120,3 +120,15 @@ B 0.44 over four classes. End to end 0.52.
 
 Better than the classical pipeline, worse than I want. Stage B is the bottleneck
 now, not REST.
+
+## 2026-04-05
+
+Euclidean alignment is the single biggest win so far. Whitening each subject's
+epochs by their own covariance before the network sees them takes combined
+balanced accuracy from 0.52 to 0.58.
+
+Makes sense - it removes exactly the per-subject scaling that a
+subject-independent model has no way to learn.
+
+Important detail: it is computed per subject from unlabelled epochs, so it is
+still legal to apply to held-out subjects.
