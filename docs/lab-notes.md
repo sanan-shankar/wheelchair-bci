@@ -132,3 +132,12 @@ subject-independent model has no way to learn.
 
 Important detail: it is computed per subject from unlabelled epochs, so it is
 still legal to apply to held-out subjects.
+
+## 2026-04-08
+
+Split Stage B into two family heads (LEFT vs RIGHT, FISTS vs FEET) instead of
+one four-way head, same trick that worked for the classical pipeline. 0.58 ->
+0.61.
+
+Also tried fine-tuning on imagery-only runs after the combined pass. Small but
+consistent gain, keeping it behind a config flag.
