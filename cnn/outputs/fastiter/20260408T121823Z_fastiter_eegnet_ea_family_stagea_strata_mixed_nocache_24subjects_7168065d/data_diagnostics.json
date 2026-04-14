@@ -1,0 +1,444 @@
+{
+  "stage_a": {
+    "base_run_kind": "combined",
+    "channels": [
+      "FC5",
+      "FC3",
+      "FC1",
+      "FCZ",
+      "FC2",
+      "FC4",
+      "FC6",
+      "C5",
+      "C3",
+      "C1",
+      "CZ",
+      "C2",
+      "C4",
+      "C6",
+      "CP5",
+      "CP3",
+      "CP1",
+      "CPZ",
+      "CP2",
+      "CP4",
+      "CP6",
+      "FZ",
+      "PZ"
+    ],
+    "time_window": {
+      "global_tmax": 4.0,
+      "global_tmin": 0.5,
+      "n_times": 561,
+      "sample_start": 0,
+      "sample_stop_exclusive": 561,
+      "sfreq": 160.0,
+      "tmax": 4.0,
+      "tmin": 0.5
+    },
+    "train_class_counts": {
+      "0": 2996,
+      "1": 2520
+    },
+    "train_samples": 5516,
+    "val_class_counts": {
+      "0": 856,
+      "1": 720
+    },
+    "val_samples": 1576
+  },
+  "stage_a_base_run_kind": "combined",
+  "stage_a_finetune_imagery": {
+    "channels": [
+      "FC5",
+      "FC3",
+      "FC1",
+      "FCZ",
+      "FC2",
+      "FC4",
+      "FC6",
+      "C5",
+      "C3",
+      "C1",
+      "CZ",
+      "C2",
+      "C4",
+      "C6",
+      "CP5",
+      "CP3",
+      "CP1",
+      "CPZ",
+      "CP2",
+      "CP4",
+      "CP6",
+      "FZ",
+      "PZ"
+    ],
+    "time_window": {
+      "global_tmax": 4.0,
+      "global_tmin": 0.5,
+      "n_times": 561,
+      "sample_start": 0,
+      "sample_stop_exclusive": 561,
+      "sfreq": 160.0,
+      "tmax": 4.0,
+      "tmin": 0.5
+    },
+    "train_class_counts": {
+      "0": 1260,
+      "1": 1260
+    },
+    "train_samples": 2520,
+    "val_class_counts": {
+      "0": 360,
+      "1": 360
+    },
+    "val_samples": 720
+  },
+  "stage_b": {
+    "base_run_kind": "combined",
+    "channels": [
+      "FC5",
+      "FC3",
+      "FC1",
+      "FCZ",
+      "FC2",
+      "FC4",
+      "FC6",
+      "C5",
+      "C3",
+      "C1",
+      "CZ",
+      "C2",
+      "C4",
+      "C6",
+      "CP5",
+      "CP3",
+      "CP1",
+      "CPZ",
+      "CP2",
+      "CP4",
+      "CP6",
+      "FZ",
+      "PZ"
+    ],
+    "time_window": {
+      "global_tmax": 4.0,
+      "global_tmin": 0.5,
+      "n_times": 561,
+      "sample_start": 0,
+      "sample_stop_exclusive": 561,
+      "sfreq": 160.0,
+      "tmax": 4.0,
+      "tmin": 0.5
+    },
+    "train_class_counts": {
+      "0": 636,
+      "1": 624,
+      "2": 627,
+      "3": 633
+    },
+    "train_samples": 2520,
+    "val_class_counts": {
+      "0": 183,
+      "1": 177,
+      "2": 181,
+      "3": 179
+    },
+    "val_samples": 720
+  },
+  "stage_b_base_run_kind": "combined",
+  "stage_b_family_ff": {
+    "base_run_kind": "combined",
+    "channels": [
+      "FC5",
+      "FC3",
+      "FC1",
+      "FCZ",
+      "FC2",
+      "FC4",
+      "FC6",
+      "C5",
+      "C3",
+      "C1",
+      "CZ",
+      "C2",
+      "C4",
+      "C6",
+      "CP5",
+      "CP3",
+      "CP1",
+      "CPZ",
+      "CP2",
+      "CP4",
+      "CP6",
+      "FZ",
+      "PZ"
+    ],
+    "imagery_finetune": {
+      "channels": [
+        "FC5",
+        "FC3",
+        "FC1",
+        "FCZ",
+        "FC2",
+        "FC4",
+        "FC6",
+        "C5",
+        "C3",
+        "C1",
+        "CZ",
+        "C2",
+        "C4",
+        "C6",
+        "CP5",
+        "CP3",
+        "CP1",
+        "CPZ",
+        "CP2",
+        "CP4",
+        "CP6",
+        "FZ",
+        "PZ"
+      ],
+      "time_window": {
+        "global_tmax": 4.0,
+        "global_tmin": 0.5,
+        "n_times": 561,
+        "sample_start": 0,
+        "sample_stop_exclusive": 561,
+        "sfreq": 160.0,
+        "tmax": 4.0,
+        "tmin": 0.5
+      },
+      "train_class_counts": {
+        "0": 315,
+        "1": 315
+      },
+      "train_samples": 630,
+      "val_class_counts": {
+        "0": 90,
+        "1": 90
+      },
+      "val_samples": 180
+    },
+    "time_window": {
+      "global_tmax": 4.0,
+      "global_tmin": 0.5,
+      "n_times": 561,
+      "sample_start": 0,
+      "sample_stop_exclusive": 561,
+      "sfreq": 160.0,
+      "tmax": 4.0,
+      "tmin": 0.5
+    },
+    "train_class_counts": {
+      "0": 627,
+      "1": 633
+    },
+    "train_samples": 1260,
+    "val_class_counts": {
+      "0": 181,
+      "1": 179
+    },
+    "val_samples": 360
+  },
+  "stage_b_family_lr": {
+    "base_run_kind": "combined",
+    "channels": [
+      "FC5",
+      "FC3",
+      "FC1",
+      "FCZ",
+      "FC2",
+      "FC4",
+      "FC6",
+      "C5",
+      "C3",
+      "C1",
+      "CZ",
+      "C2",
+      "C4",
+      "C6",
+      "CP5",
+      "CP3",
+      "CP1",
+      "CPZ",
+      "CP2",
+      "CP4",
+      "CP6",
+      "FZ",
+      "PZ"
+    ],
+    "imagery_finetune": {
+      "channels": [
+        "FC5",
+        "FC3",
+        "FC1",
+        "FCZ",
+        "FC2",
+        "FC4",
+        "FC6",
+        "C5",
+        "C3",
+        "C1",
+        "CZ",
+        "C2",
+        "C4",
+        "C6",
+        "CP5",
+        "CP3",
+        "CP1",
+        "CPZ",
+        "CP2",
+        "CP4",
+        "CP6",
+        "FZ",
+        "PZ"
+      ],
+      "time_window": {
+        "global_tmax": 4.0,
+        "global_tmin": 0.5,
+        "n_times": 561,
+        "sample_start": 0,
+        "sample_stop_exclusive": 561,
+        "sfreq": 160.0,
+        "tmax": 4.0,
+        "tmin": 0.5
+      },
+      "train_class_counts": {
+        "0": 317,
+        "1": 313
+      },
+      "train_samples": 630,
+      "val_class_counts": {
+        "0": 92,
+        "1": 88
+      },
+      "val_samples": 180
+    },
+    "time_window": {
+      "global_tmax": 4.0,
+      "global_tmin": 0.5,
+      "n_times": 561,
+      "sample_start": 0,
+      "sample_stop_exclusive": 561,
+      "sfreq": 160.0,
+      "tmax": 4.0,
+      "tmin": 0.5
+    },
+    "train_class_counts": {
+      "0": 636,
+      "1": 624
+    },
+    "train_samples": 1260,
+    "val_class_counts": {
+      "0": 183,
+      "1": 177
+    },
+    "val_samples": 360
+  },
+  "stage_b_finetune_imagery": {
+    "channels": [
+      "FC5",
+      "FC3",
+      "FC1",
+      "FCZ",
+      "FC2",
+      "FC4",
+      "FC6",
+      "C5",
+      "C3",
+      "C1",
+      "CZ",
+      "C2",
+      "C4",
+      "C6",
+      "CP5",
+      "CP3",
+      "CP1",
+      "CPZ",
+      "CP2",
+      "CP4",
+      "CP6",
+      "FZ",
+      "PZ"
+    ],
+    "time_window": {
+      "global_tmax": 4.0,
+      "global_tmin": 0.5,
+      "n_times": 561,
+      "sample_start": 0,
+      "sample_stop_exclusive": 561,
+      "sfreq": 160.0,
+      "tmax": 4.0,
+      "tmin": 0.5
+    },
+    "train_class_counts": {
+      "0": 317,
+      "1": 313,
+      "2": 315,
+      "3": 315
+    },
+    "train_samples": 1260,
+    "val_class_counts": {
+      "0": 92,
+      "1": 88,
+      "2": 90,
+      "3": 90
+    },
+    "val_samples": 360
+  },
+  "test_samples": 2364,
+  "test_subjects": [
+    "S006",
+    "S011",
+    "S014",
+    "S016",
+    "S019",
+    "S024"
+  ],
+  "train_inner_subjects": [
+    "S001",
+    "S002",
+    "S004",
+    "S005",
+    "S007",
+    "S008",
+    "S009",
+    "S012",
+    "S013",
+    "S015",
+    "S020",
+    "S021",
+    "S022",
+    "S023"
+  ],
+  "train_pool_samples": 7092,
+  "train_pool_subjects": [
+    "S001",
+    "S002",
+    "S003",
+    "S004",
+    "S005",
+    "S007",
+    "S008",
+    "S009",
+    "S010",
+    "S012",
+    "S013",
+    "S015",
+    "S017",
+    "S018",
+    "S020",
+    "S021",
+    "S022",
+    "S023"
+  ],
+  "val_inner_subjects": [
+    "S003",
+    "S010",
+    "S017",
+    "S018"
+  ]
+}

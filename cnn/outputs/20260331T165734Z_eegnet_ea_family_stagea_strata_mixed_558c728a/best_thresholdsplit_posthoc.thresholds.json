@@ -1,0 +1,306 @@
+{
+  "base": {
+    "by_run_kind": {
+      "executed": 0.699999988079071,
+      "imagined": 0.7250000238418579
+    },
+    "by_run_kind_task": {},
+    "default": 0.699999988079071,
+    "fit": {
+      "combined": {
+        "active_rate_true": 0.4553321599960327,
+        "metrics": {
+          "accuracy": 0.7559175362687707,
+          "balanced_accuracy": 0.7560396347356377,
+          "confusion_matrix": [
+            [
+              1615,
+              525
+            ],
+            [
+              434,
+              1355
+            ]
+          ],
+          "macro_f1": 0.7548439790360626,
+          "per_class_f1": {
+            "ACTIVE": 0.7386208776233306,
+            "REST": 0.7710670804487946
+          },
+          "per_class_precision": {
+            "ACTIVE": 0.7207446808510638,
+            "REST": 0.7881893606637385
+          },
+          "per_class_recall": {
+            "ACTIVE": 0.757406372275014,
+            "REST": 0.7546728971962616
+          },
+          "predicted_counts": {
+            "ACTIVE": 1880,
+            "REST": 2049
+          },
+          "support": {
+            "ACTIVE": 1789,
+            "REST": 2140
+          },
+          "true_counts": {
+            "ACTIVE": 1789,
+            "REST": 2140
+          }
+        },
+        "n_samples": 3929,
+        "score": 0.9447506294946534,
+        "threshold": 0.699999988079071
+      },
+      "executed": {
+        "active_rate_true": 0.49832776188850403,
+        "metrics": {
+          "accuracy": 0.8299888517279822,
+          "balanced_accuracy": 0.8300559284116331,
+          "confusion_matrix": [
+            [
+              729,
+              171
+            ],
+            [
+              134,
+              760
+            ]
+          ],
+          "macro_f1": 0.8299380725568963,
+          "per_class_f1": {
+            "ACTIVE": 0.8328767123287671,
+            "REST": 0.8269994327850255
+          },
+          "per_class_precision": {
+            "ACTIVE": 0.8163265306122449,
+            "REST": 0.8447276940903824
+          },
+          "per_class_recall": {
+            "ACTIVE": 0.8501118568232662,
+            "REST": 0.81
+          },
+          "predicted_counts": {
+            "ACTIVE": 931,
+            "REST": 863
+          },
+          "support": {
+            "ACTIVE": 894,
+            "REST": 900
+          },
+          "true_counts": {
+            "ACTIVE": 894,
+            "REST": 900
+          }
+        },
+        "n_samples": 1794,
+        "score": 1.037540446550857,
+        "threshold": 0.699999988079071
+      },
+      "imagined": {
+        "active_rate_true": 0.49860724806785583,
+        "metrics": {
+          "accuracy": 0.6874651810584959,
+          "balanced_accuracy": 0.6873184357541899,
+          "confusion_matrix": [
+            [
+              666,
+              234
+            ],
+            [
+              327,
+              568
+            ]
+          ],
+          "macro_f1": 0.6865308127421654,
+          "per_class_f1": {
+            "ACTIVE": 0.6694166175604006,
+            "REST": 0.7036450079239303
+          },
+          "per_class_precision": {
+            "ACTIVE": 0.7082294264339152,
+            "REST": 0.6706948640483383
+          },
+          "per_class_recall": {
+            "ACTIVE": 0.6346368715083799,
+            "REST": 0.74
+          },
+          "predicted_counts": {
+            "ACTIVE": 802,
+            "REST": 993
+          },
+          "support": {
+            "ACTIVE": 895,
+            "REST": 900
+          },
+          "true_counts": {
+            "ACTIVE": 895,
+            "REST": 900
+          }
+        },
+        "n_samples": 1795,
+        "score": 0.8589511389397313,
+        "threshold": 0.7250000238418579
+      }
+    },
+    "granularity": "run_kind",
+    "target_active_rate_by_run_kind": {
+      "executed": 0.49832776188850403,
+      "imagined": 0.49860724806785583
+    },
+    "target_active_rate_by_run_kind_task": {},
+    "target_active_rate_default": 0.4553321599960327
+  },
+  "fine_tuned_imagery": {
+    "by_run_kind": {
+      "executed": 0.699999988079071,
+      "imagined": 0.6000000238418579
+    },
+    "by_run_kind_task": {},
+    "default": 0.6699730157852173,
+    "fit": {
+      "combined": {
+        "active_rate_true": 0.4553321599960327,
+        "metrics": {
+          "accuracy": 0.7551539832018326,
+          "balanced_accuracy": 0.753596746472472,
+          "confusion_matrix": [
+            [
+              1650,
+              490
+            ],
+            [
+              472,
+              1317
+            ]
+          ],
+          "macro_f1": 0.7533824537300687,
+          "per_class_f1": {
+            "ACTIVE": 0.7324805339265852,
+            "REST": 0.7742843735335523
+          },
+          "per_class_precision": {
+            "ACTIVE": 0.7288323187603764,
+            "REST": 0.7775683317624882
+          },
+          "per_class_recall": {
+            "ACTIVE": 0.7361654555617664,
+            "REST": 0.7710280373831776
+          },
+          "predicted_counts": {
+            "ACTIVE": 1807,
+            "REST": 2122
+          },
+          "support": {
+            "ACTIVE": 1789,
+            "REST": 2140
+          },
+          "true_counts": {
+            "ACTIVE": 1789,
+            "REST": 2140
+          }
+        },
+        "n_samples": 3929,
+        "score": 0.9419423599049892,
+        "threshold": 0.6699730157852173
+      },
+      "executed": {
+        "active_rate_true": 0.49832776188850403,
+        "metrics": {
+          "accuracy": 0.8299888517279822,
+          "balanced_accuracy": 0.8300559284116331,
+          "confusion_matrix": [
+            [
+              729,
+              171
+            ],
+            [
+              134,
+              760
+            ]
+          ],
+          "macro_f1": 0.8299380725568963,
+          "per_class_f1": {
+            "ACTIVE": 0.8328767123287671,
+            "REST": 0.8269994327850255
+          },
+          "per_class_precision": {
+            "ACTIVE": 0.8163265306122449,
+            "REST": 0.8447276940903824
+          },
+          "per_class_recall": {
+            "ACTIVE": 0.8501118568232662,
+            "REST": 0.81
+          },
+          "predicted_counts": {
+            "ACTIVE": 931,
+            "REST": 863
+          },
+          "support": {
+            "ACTIVE": 894,
+            "REST": 900
+          },
+          "true_counts": {
+            "ACTIVE": 894,
+            "REST": 900
+          }
+        },
+        "n_samples": 1794,
+        "score": 1.037540446550857,
+        "threshold": 0.699999988079071
+      },
+      "imagined": {
+        "active_rate_true": 0.49860724806785583,
+        "metrics": {
+          "accuracy": 0.6958217270194986,
+          "balanced_accuracy": 0.6959155803848541,
+          "confusion_matrix": [
+            [
+              596,
+              304
+            ],
+            [
+              242,
+              653
+            ]
+          ],
+          "macro_f1": 0.6955146925415128,
+          "per_class_f1": {
+            "ACTIVE": 0.7051835853131749,
+            "REST": 0.6858457997698505
+          },
+          "per_class_precision": {
+            "ACTIVE": 0.6823406478578893,
+            "REST": 0.711217183770883
+          },
+          "per_class_recall": {
+            "ACTIVE": 0.729608938547486,
+            "REST": 0.6622222222222223
+          },
+          "predicted_counts": {
+            "ACTIVE": 957,
+            "REST": 838
+          },
+          "support": {
+            "ACTIVE": 895,
+            "REST": 900
+          },
+          "true_counts": {
+            "ACTIVE": 895,
+            "REST": 900
+          }
+        },
+        "n_samples": 1795,
+        "score": 0.8697942535202323,
+        "threshold": 0.6000000238418579
+      }
+    },
+    "granularity": "run_kind",
+    "target_active_rate_by_run_kind": {
+      "executed": 0.49832776188850403,
+      "imagined": 0.49860724806785583
+    },
+    "target_active_rate_by_run_kind_task": {},
+    "target_active_rate_default": 0.4553321599960327
+  }
+}
