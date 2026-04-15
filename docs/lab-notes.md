@@ -141,3 +141,17 @@ one four-way head, same trick that worked for the classical pipeline. 0.58 ->
 
 Also tried fine-tuning on imagery-only runs after the combined pass. Small but
 consistent gain, keeping it behind a config flag.
+
+## 2026-04-11
+
+SMOTE-style interpolation between same-class epochs inside Stage A, on top of the
+balanced sampler. 0.61 -> 0.65 combined.
+
+```
+Combined:  bal_acc=0.650  macro_f1=0.609  acc=0.668
+per-class F1: LEFT 0.579  RIGHT 0.553  FISTS 0.645  FEET 0.504  REST 0.766
+```
+
+FEET is the weakest class, which is a bit surprising - foot imagery is midline
+and should be the most distinctive. Possibly the 23-channel montage does not
+have enough coverage around Cz.
