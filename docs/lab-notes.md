@@ -155,3 +155,26 @@ per-class F1: LEFT 0.579  RIGHT 0.553  FISTS 0.645  FEET 0.504  REST 0.766
 FEET is the weakest class, which is a bit surprising - foot imagery is midline
 and should be the most distinctive. Possibly the 23-channel montage does not
 have enough coverage around Cz.
+
+## 2026-04-14
+
+CNN-GRU from the Sensors 2025 paper (PMID 40096214), adapted to take the full
+channel set rather than symmetric pairs. Four Conv1D blocks into a BiGRU with
+spatial dropout.
+
+**0.6785 balanced accuracy combined.** Best number of the project.
+
+Spatial dropout is doing real work here - dropping whole feature maps rather
+than individual samples is a much better fit for EEG, where neighbouring
+timepoints are heavily correlated and element-wise dropout is nearly a no-op.
+
+Summary of the whole thing:
+
+| pipeline | stage A bal acc | end-to-end bal acc |
+|---|---|---|
+| riemann (tangent space + logreg) | 0.585 | 0.245 |
+| classical (FBCSP + LDA) | 0.626 | 0.361 |
+| CNN (EEGNet + EA + family heads + SMOTE) | - | 0.650 |
+| CNN (CNN-GRU) | - | **0.6785** |
+
+Chance is 0.20.
