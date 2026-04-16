@@ -3,7 +3,7 @@ experiment_name: eegmmidb_classical
 output_root: outputs
 
 dataset:
-  data_root: /Users/sanan/Desktop/ML/my-ml1/files
+  data_root: data/eegmmidb
   subjects: null
   channel_mode: motor23
   channels: null

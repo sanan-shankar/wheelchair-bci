@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Dict
@@ -13,7 +14,7 @@ from .io_utils import load_yaml
 DEFAULT_CONFIG: Dict[str, Any] = {
     "project": {"name": "eegmmidb-riemann"},
     "paths": {
-        "data_root": "/Users/sanan/Desktop/ML/my-ml1/files",
+        "data_root": "data/eegmmidb",
         "project_root": None,
         "outputs_root": None,
     },
@@ -89,6 +90,9 @@ def resolve_config(config_path: str | Path | None = None, overrides: Dict[str, A
         cfg = _deep_merge(cfg, load_yaml(config_path))
     if overrides:
         cfg = _deep_merge(cfg, overrides)
+    env_root = os.environ.get("EEGMMIDB_ROOT")
+    if env_root:
+        cfg["paths"]["data_root"] = env_root
     if cfg["paths"].get("project_root") in (None, ""):
         cfg["paths"]["project_root"] = str(Path(__file__).resolve().parent.parent)
     return _validate_config(cfg)

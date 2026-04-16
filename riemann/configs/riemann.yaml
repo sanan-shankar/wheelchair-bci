@@ -2,7 +2,7 @@ project:
   name: eegmmidb-riemann
 
 paths:
-  data_root: /Users/sanan/Desktop/ML/my-ml1/files
+  data_root: data/eegmmidb
 
 seed: 20260223
 

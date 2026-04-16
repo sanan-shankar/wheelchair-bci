@@ -8,7 +8,7 @@ Hierarchical covariance-based Riemannian EEG decoding for EEGMMIDB using subject
 
 ## Data / Assumptions
 
-- Data root (default): `/Users/sanan/Desktop/ML/my-ml1/files`
+- Data root (default): `data/eegmmidb`
 - Subjects: `S001..S109`
 - Runs: 14 EDF per subject
 - `sfreq=160 Hz`
@@ -20,15 +20,15 @@ Hierarchical covariance-based Riemannian EEG decoding for EEGMMIDB using subject
 ## Install (inside sanenv)
 
 ```bash
-/Users/sanan/Desktop/ML/my-ml1/sanenv/bin/pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## Run
 
 ```bash
-/Users/sanan/Desktop/ML/my-ml1/sanenv/bin/python -m scripts.audit_data --subjects S001 S002 S003 --data-root /Users/sanan/Desktop/ML/my-ml1/files
-/Users/sanan/Desktop/ML/my-ml1/sanenv/bin/python -m scripts.train_riemann --config configs/riemann.yaml
-/Users/sanan/Desktop/ML/my-ml1/sanenv/bin/python -m scripts.evaluate --model-path outputs/<run_dir>/model.joblib
+python -m scripts.audit_data --subjects S001 S002 S003 --data-root data/eegmmidb
+python -m scripts.train_riemann --config configs/riemann.yaml
+python -m scripts.evaluate --model-path outputs/<run_dir>/model.joblib
 ```
 
 ## Outputs

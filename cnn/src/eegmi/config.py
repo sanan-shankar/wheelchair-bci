@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
@@ -22,7 +23,7 @@ def default_config() -> dict[str, Any]:
     return {
         "experiment": {"name": "eegmi", "seed": 42, "output_root": "outputs", "device": "cpu"},
         "data": {
-            "data_root": "/Users/sanan/Desktop/ML/my-ml1/files",
+            "data_root": "data/eegmmidb",
             "channels": list(DEFAULT_MOTOR_CHANNELS),
             "sfreq": 160,
             "tmin": 0.5,
@@ -113,6 +114,9 @@ def load_config(path: str | Path) -> dict[str, Any]:
         ) from e
     cfg = default_config()
     _deep_update(cfg, user_cfg)
+    env_root = os.environ.get("EEGMMIDB_ROOT")
+    if env_root:
+        cfg["data"]["data_root"] = env_root
     return cfg
 
 

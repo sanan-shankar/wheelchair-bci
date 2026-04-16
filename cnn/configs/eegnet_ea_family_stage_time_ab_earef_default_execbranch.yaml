@@ -6,7 +6,7 @@
     "device": "cpu"
   },
   "data": {
-    "data_root": "/Users/sanan/Desktop/ML/my-ml1/files",
+    "data_root": "data/eegmmidb",
     "channels": ["FC5","FC3","FC1","FCZ","FC2","FC4","FC6","C5","C3","C1","CZ","C2","C4","C6","CP5","CP3","CP1","CPZ","CP2","CP4","CP6","FZ","PZ"],
     "sfreq": 160,
     "tmin": 0.5,

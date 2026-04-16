@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 import numpy as np
@@ -53,7 +54,7 @@ def _mapping_sanity() -> None:
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Audit EEGMMIDB dataset and loader assumptions.")
     p.add_argument("--subjects", nargs="*", default=["S001", "S002", "S003"], help="Subjects to audit")
-    p.add_argument("--data-root", type=str, default="/Users/sanan/Desktop/ML/my-ml1/files")
+    p.add_argument("--data-root", type=str, default=os.environ.get("EEGMMIDB_ROOT", "data/eegmmidb"))
     p.add_argument("--config", type=str, default=None, help="Optional config to merge")
     p.add_argument("--no-load", action="store_true", help="Skip full loader pass; only inspect raw files")
     return p.parse_args()

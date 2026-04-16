@@ -6,7 +6,7 @@
     "device": "cpu"
   },
   "data": {
-    "data_root": "/Users/sanan/Desktop/ML/my-ml1/files",
+    "data_root": "data/eegmmidb",
     "channels": [
       "FC5",
       "FC3",

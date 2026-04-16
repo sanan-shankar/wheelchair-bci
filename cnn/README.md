@@ -15,8 +15,7 @@ Compact PyTorch CNN pipelines for subject-independent EEG motor imagery decoding
 
 ## Commands
 ```bash
-source /Users/sanan/Desktop/ML/my-ml1/sanenv/bin/activate
-python -m scripts.audit_data --subjects S001 S002 S003 --data-root /Users/sanan/Desktop/ML/my-ml1/files
+python -m scripts.audit_data --subjects S001 S002 S003 --data-root data/eegmmidb
 python -m scripts.train_cnn --config configs/eegnet.yaml
 python -m scripts.train_cnn --config configs/shallow.yaml
 python -m scripts.evaluate --checkpoint outputs/<run_id>/best.pt

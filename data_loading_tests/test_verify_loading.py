@@ -10,7 +10,7 @@ from test_data_loading import (
     ChannelConfig,
 )
 
-FILES_DIR = "/Users/sanan/Desktop/ML/my-ml1/files"
+FILES_DIR = "data/eegmmidb"
 
 # 1) Sanity check: do we see T0/T1/T2 in a known file?
 quick_event_sanity_check(FILES_DIR, subject="S001", run=4)   # imagined L/R

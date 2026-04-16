@@ -47,3 +47,8 @@ resample rather than assuming 160 Hz everywhere.
 ![64 channel layout](64_channel_sharbrough.png)
 
 Sharbrough 64-channel layout, from the PhysioNet page.
+
+## Where the data lives
+
+Nothing here hardcodes a path any more. Every config resolves the data root
+from `$EEGMMIDB_ROOT`, falling back to `data/eegmmidb` relative to the repo.

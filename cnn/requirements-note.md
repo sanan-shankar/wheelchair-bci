@@ -1,7 +1,7 @@
 # Requirements Notes (No Extra Dependencies Path)
 
 This project is designed to run in the existing venv:
-`/Users/sanan/Desktop/ML/my-ml1/sanenv`
+`./sanenv`
 
 Detected core packages (used):
 - `mne`

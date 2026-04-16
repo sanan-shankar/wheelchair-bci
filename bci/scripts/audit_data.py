@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 from typing import List, Optional
 
@@ -12,7 +13,7 @@ from bci.utils import set_mpl_configdir
 
 def build_argparser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Audit EEGMMIDB EDF data integrity, labels, and epoch shapes.")
-    p.add_argument("--data-root", type=str, required=True, help="Path to EEGMMIDB data root containing S001..S109")
+    p.add_argument("--data-root", type=str, default=os.environ.get("EEGMMIDB_ROOT", "data/eegmmidb"), help="Path to EEGMMIDB data root containing S001..S109")
     p.add_argument("--subjects", nargs="*", default=None, help="Optional subject IDs to audit (e.g., S001 S002)")
     p.add_argument("--channel-mode", type=str, default="motor23", choices=["motor23", "all64"])
     p.add_argument("--baseline-stride-sec", type=float, default=0.5)

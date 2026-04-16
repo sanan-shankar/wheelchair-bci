@@ -3,7 +3,7 @@ experiment_name: eegmmidb_smoke
 output_root: outputs
 
 dataset:
-  data_root: /Users/sanan/Desktop/ML/my-ml1/files
+  data_root: data/eegmmidb
   subjects: [S001, S002, S003]
   channel_mode: motor23
   channels: null

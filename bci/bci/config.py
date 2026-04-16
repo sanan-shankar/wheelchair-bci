@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -186,7 +187,7 @@ def train_config_from_dict(d: Dict[str, Any]) -> TrainConfig:
     plots_d = dict(d.get("plots", {}))
     runtime_d = dict(d.get("runtime", {}))
     dataset = DatasetConfig(
-        data_root=str(dataset_d.get("data_root", "")),
+        data_root=os.environ.get("EEGMMIDB_ROOT") or str(dataset_d.get("data_root", "")),
         subjects=list(dataset_d["subjects"]) if dataset_d.get("subjects") is not None else None,
         channel_mode=str(dataset_d.get("channel_mode", "motor23")),
         channels=list(dataset_d["channels"]) if dataset_d.get("channels") is not None else None,

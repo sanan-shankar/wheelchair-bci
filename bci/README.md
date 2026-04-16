@@ -18,7 +18,7 @@ python -m pip install -r requirements.txt
 ## Quick Commands
 
 ```bash
-python -m scripts.audit_data --subjects S001 S002 S003 --data-root /Users/sanan/Desktop/ML/my-ml1/files
+python -m scripts.audit_data --subjects S001 S002 S003 --data-root data/eegmmidb
 python -m scripts.train_classical --config configs/smoke_3subjects.yaml
 python -m scripts.train_classical --config configs/classical.yaml
 python -m scripts.evaluate --model-path outputs/<run_id>/model.joblib
@@ -27,7 +27,7 @@ python -m pytest -q tests
 
 ## Notes
 
-- Data files under `/Users/sanan/Desktop/ML/my-ml1/files` are read-only inputs and are never modified.
+- Data files under `data/eegmmidb` are read-only inputs and are never modified.
 - The project is CPU-only and uses only local files.
 - If Matplotlib warns about cache permissions, scripts set `MPLCONFIGDIR` to a writable folder in `outputs/`.
 
